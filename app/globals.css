@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
+/* `dark:` follows the resolved theme on <html data-theme>, not just the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Playas & Haters theme — light and subdued.
+ * Warm neutral base with two muted accents nodding to the physical cards:
+ * a brick red (primary) and a dusty slate blue (secondary).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f7f6f3;        /* page background — warm off-white */
+  --surface: #ffffff;       /* cards, header, footer */
+  --surface-alt: #efede8;   /* alternating sections, image placeholders */
+  --fg: #1f1e22;            /* body text */
+  --muted: #64626b;         /* secondary text */
+  --accent: #a8433b;        /* primary actions — muted brick red */
+  --accent-strong: #84322b; /* accent hover */
+  --slate: #5a6b85;         /* secondary accent — dusty slate blue */
+  --on-accent: #ffffff;     /* text on accent backgrounds */
+
+  --background: var(--canvas);
+  --foreground: var(--fg);
+}
+
+/* Dark theme — same roles, warm charcoal base, lifted accents for contrast */
+:root[data-theme="dark"] {
+  --canvas: #2a292f;
+  --surface: #34333a;
+  --surface-alt: #3c3b43;
+  --fg: #ecebe8;
+  --muted: #b4b2ba;
+  --accent: #e07a70;
+  --accent-strong: #eb968e;
+  --slate: #8fa0bd;
+  --on-accent: #2a292f;
+  color-scheme: dark;
+}
+
+/* No-JS fallback: follow the OS unless light was chosen explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --canvas: #2a292f;
+    --surface: #34333a;
+    --surface-alt: #3c3b43;
+    --fg: #ecebe8;
+    --muted: #b4b2ba;
+    --accent: #e07a70;
+    --accent-strong: #eb968e;
+    --slate: #8fa0bd;
+    --on-accent: #2a292f;
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-slate: var(--slate);
+  --color-on-accent: var(--on-accent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-tag: var(--font-marker);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* keep anchored sections clear of the sticky header */
+  scroll-padding-top: 5rem;
+}
+
+@layer components {
+  .btn-learn {
+    @apply inline-flex items-center gap-1 rounded-full bg-accent px-4 py-2 text-sm font-semibold tracking-wide text-on-accent transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate;
+  }
+}
+
+/* Hide scrollbars on the slide track while keeping it scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

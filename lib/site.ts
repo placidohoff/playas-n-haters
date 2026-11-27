@@ -1,0 +1,97 @@
+// Central place for navigation + section data. Content is placeholder copy
+// until real information is supplied (see context/overview.md).
+
+export type NavItem = { href: string; label: string };
+
+export const navItems: NavItem[] = [
+  { href: "/", label: "Home" },
+  { href: "/Products", label: "Products" },
+  { href: "/Rules", label: "Play" },
+  { href: "/News", label: "Latest News" },
+  { href: "/Members", label: "Members" },
+  { href: "/NewPlayers", label: "New to Playas-n-Haters" },
+  { href: "/music", label: "Music" },
+];
+
+export const cartHref = "/ShoppingCart";
+
+export type Slide = {
+  /** anchor id on the destination page */
+  anchor: string;
+  title: string;
+  /** short summary */
+  body: string;
+};
+
+export type HomeSection = {
+  id: string;
+  heading: string;
+  blurb: string;
+  route: string;
+  slides: Slide[];
+};
+
+export const homeSections: HomeSection[] = [
+  {
+    id: "announcements",
+    heading: "Game Announcements",
+    blurb: "Fresh drops, sample cards, tournaments and press — flip through.",
+    route: "/Announcement",
+    slides: [
+      { anchor: "TenKTournament", title: "$10K Tournament", body: "Lorem ipsum dolor sit amet, the biggest table in the city is open for sign-ups." },
+      { anchor: "BoosterPacks", title: "New Boosters", body: "Consectetur adipiscing elit. Two new booster themes are on the way." },
+      { anchor: "SampleCards", title: "Sample Cards", body: "Sed do eiusmod tempor. Preview a handful of cards before release." },
+      { anchor: "PressRelease", title: "Press Release", body: "Ut enim ad minim veniam. Read the official word from the studio." },
+    ],
+  },
+  {
+    id: "about",
+    heading: "About Playas-n-Haters",
+    blurb: "The first Urban Social Trading Card Game.",
+    route: "/Rules",
+    slides: [
+      { anchor: "Overview", title: "The Game", body: "Play with decks of illustrated cards instead of a board, and collect jewelry, rides, gear, homeys and honeys." },
+      { anchor: "DeckConstruction", title: "Build a Deck", body: "Start with a ready-to-play 50-card starter deck, then customize with boosters." },
+      { anchor: "TeamRules", title: "Play in Teams", body: "Duis aute irure dolor. Team up and run the table together." },
+    ],
+  },
+  {
+    id: "news",
+    heading: "Playas-n-Haters News",
+    blurb: "The online version is in development — and you can help build it.",
+    route: "/News",
+    slides: [
+      { anchor: "OnlineVersion", title: "Going Online", body: "Lorem ipsum dolor sit amet. The digital version of the game is underway." },
+      { anchor: "Kickstarter", title: "Kickstarter", body: "Back the campaign and get in from the ground up." },
+    ],
+  },
+  {
+    id: "membership",
+    heading: "Membership",
+    blurb: "Members eat first. See what you get for joining.",
+    route: "/Members",
+    slides: [
+      { anchor: "Benefits", title: "Monthly Giveaway", body: "A free booster pack every month, just for being a member." },
+      { anchor: "Benefits", title: "Decks & Invites", body: "Starter and themed decks plus free tournament invites." },
+      { anchor: "Join", title: "Join Now", body: "I want to be a member! Sign up in under a minute." },
+    ],
+  },
+  {
+    id: "distributor",
+    heading: "Become a Distributor",
+    blurb: "Stock the game in your shop and grow with us.",
+    route: "/Distributor",
+    slides: [
+      { anchor: "Benefits", title: "Distributor Perks", body: "Wholesale pricing, early access to new sets and promo support." },
+      { anchor: "Requirements", title: "Requirements", body: "Lorem ipsum dolor sit amet — a storefront, a minimum order and a love of the game." },
+    ],
+  },
+];
+
+export const socialLinks = [
+  { label: "Instagram", href: "#" },
+  { label: "TikTok", href: "#" },
+  { label: "YouTube", href: "#" },
+  { label: "X", href: "#" },
+  { label: "Facebook", href: "#" },
+];

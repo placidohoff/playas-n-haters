@@ -1,13 +1,6 @@
 # Goals
 
 
-
-Try Gemini in Sheets, Gmail, and moreBoost your productivity with AI, plus get 4x usage limits in Gemini App, and 5 TB of storage for 75% off for 3 months
-Timelines
-
-100%
-A1:D2
-
 These are the Primary Features that must exist before the website can go live!  How the Features are implemented is up to you.  
 The web should be design for mobile-first.
 
@@ -24,13 +17,6 @@ These are the Primary Features that must exist before the website can go live!  
 The web should be design for mobile-first.
 
 I'm using: https://www.yugioh-card.com/en/  as reference.  
-
-For now, write dummy text for content.  It's all about the layout and functionality like Adding to Shopping Car, Membership Signup, and navigating throughout the site. Real information can be entered after.
-
-Each web page is divided into sections conveying different information.  The Section is a summary to the actual page.  In other words, each Section ends with a <<Learn More>> button/link that navigates to the appropriate Route.
-Turn on screen reader support
-
-~~To enable screen reader support, press Ctrl+Alt+Z To learn about keyboard shortcuts, press Ctrl+slashBanner hidden~~
 
 
  	

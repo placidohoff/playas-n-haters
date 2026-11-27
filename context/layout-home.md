@@ -4,3 +4,110 @@
 Please create the basic theme and layout for this website. Reference the screenshots of the cards within @/context/screenshots/ and the @/context/layout-home.md
 
 ## Implementation
+
+### Progress log
+- [x] **Git setup** — The project was not a git repo. Ran `git init -b main`, committed the scaffold as the baseline (`8784617`), and created branch `feature/layout-home`.
+- [x] **Reviewed references** — Read `context/overview.md` and the card screenshots.
+  - Theme taken from the physical cards: black/white split card back, a script "Playas & Haters" wordmark, cobalt/indigo card frames, cream text boxes with serif type, and red accents (the Broadmoor diamond and the Parental Advisory label).
+- [x] **Read the Next.js 16 docs** (`node_modules/next/dist/docs`). Notes:
+  - `<Link href="/Products#StarterDeck">` scrolls to the matching `id` natively, so "Learn More" anchors need no custom code.
+  - `cacheComponents` is on. `usePathname` (used for the active nav link) needs a `<Suspense>` boundary only on dynamic-param routes. All our routes are static, so it isn't needed.
+  - `LayoutProps` / `PageProps` are global type helpers; no import needed.
+  - Route URLs are case-sensitive, so folder names match the spec exactly: `/Products`, `/Rules`, `/News`, `/Members`, `/NewPlayers`, `/music`, `/ShoppingCart`, `/Announcement`, `/Distributor`.
+- [x] **Theme tokens** in `app/globals.css`: `ink`, `paper`, `cream`, `cobalt`, `indigo`, `violet`, `red`, `gold`, `muted`, exposed to Tailwind via `@theme` (for example `bg-cobalt`, `text-red`).
+  - Helper classes: `.card-frame` (cobalt→indigo frame gradient), `.split-back` (black/white card back), `.btn-learn` (red pill "Learn More" button).
+  - The site is dark-first (black background), like the card backs. `scroll-padding-top` keeps anchored sections from hiding under the sticky header.
+- [x] **Site data** in `lib/site.ts`: nav items, cart route, home sections with placeholder slides, and social links. Content stays in one place so real copy can be dropped in later.
+- [x] **Header** in `components/SiteHeader.tsx` (client component):
+  - Sticky bar with the logo, nav links, and a cart icon showing a count badge.
+  - Below `lg` the nav collapses to a hamburger menu. The active route is marked with `aria-current`.
+  - The cart count is fixed at 0 until a cart state feature is built.
+- [x] **Logo** in `components/Logo.tsx`: a small split black/white tile plus a script wordmark (Permanent Marker font), standing in for the real logo artwork.
+- [x] **Footer** in `components/SiteFooter.tsx`: "Follow Us" social links (placeholder `#` hrefs) and a copyright line.
+  - The year is hardcoded because `new Date()` in a server component breaks prerendering under `cacheComponents`.
+- [x] **Root layout** (`app/layout.tsx`): header + `<main>` + footer. Fonts come from `next/font/google`:
+  - Geist (UI text)
+  - Permanent Marker (`font-tag`, the graffiti wordmark and headings)
+  - Libre Baskerville (`font-card`, the serif card text)
+  - Metadata uses a title template: `%s | Playas & Haters`.
+- [x] **TradingCard** (`components/TradingCard.tsx`): each slide is styled as a card, matching the screenshots:
+  - Cobalt frame and a title bar with a gold point pip.
+  - Art window (black/white split placeholder).
+  - Cream rules box with italic flavor text, and an illustrator/© footer strip.
+  - A "Learn More »" button links to `route#anchor`.
+- [x] **SlideCarousel** (`components/SlideCarousel.tsx`, client component):
+  - Built on CSS scroll-snap, so slides swipe natively on mobile.
+  - « » buttons and dot indicators for desktop. An `IntersectionObserver` keeps the dots in sync with swiping.
+  - Slides are passed in as children, so the cards themselves stay server-rendered.
+- [x] **Home page** (`app/page.tsx`):
+  - Hero (split black/white panel, wordmark, two CTAs).
+  - Five sections from `homeSections`: Announcements, About, News, Membership, Distributor. Each has a heading, a blurb, "See all »", and a carousel.
+- [x] **KarenDialog** (`components/KarenDialog.tsx`, client component):
+  - Native `<dialog>` with `showModal()`, so focus trapping and Esc work out of the box.
+  - Shows a CSS Parental Advisory label stacked above a placeholder "Karen" card.
+  - Opens only on the first visit, tracked in `localStorage` (`pnh-karen-seen`); the storage calls are wrapped in try/catch. Swap the placeholder for the real Karen card image when available.
+- [x] **Placeholder pages** for all routes, built on a shared `components/PlaceholderPage.tsx`:
+  - Each page has an "On this page" chip nav, and its card-styled sections carry `id`s matching the home-page anchors.
+  - Routes: `/Products` (ChallengeBox, DisplayBox, StarterDeck, Sleeves, ManosphereBooster, StimulusBooster), `/Rules`, `/News`, `/Members`, `/Distributor`, `/Announcement`, `/NewPlayers`, `/music`, `/ShoppingCart`.
+  - These are stand-ins for the real page features (cart, membership form, etc.), which belong in later work.
+- [x] **Checks**: `npm run lint` and `npx tsc --noEmit` are clean. `npm run build` succeeds, and all 11 routes prerender as static (○).
+- [x] **Dev server smoke test**: `npm run dev` is up at http://localhost:3000. `/`, `/Products`, `/Rules` and `/ShoppingCart` return 200 with no server errors, and the home HTML contains the sections, the "Learn More" links, the footer and the Karen dialog.
+- [x] **Revision — less card imitation** (feedback: the screenshots were for reference, not a UI to copy):
+  - Replaced `TradingCard` with `components/SlideCard.tsx`, a plain content card: image placeholder, title, summary and "Learn More".
+  - Removed the cobalt frame, point pip, cream rules box, flavor text and © strip. Dropped `flavor`/`points` from the slide data.
+  - Removed the Libre Baskerville card font and the `.card-frame` helper. The entries above describing `TradingCard`, `font-card` and `.card-frame` are superseded.
+  - Placeholder page sections are now plain dark panels.
+  - The Karen dialog shows a simple image placeholder instead of a mock card.
+  - Kept the palette, the split black/white accent in the hero/logo, and the graffiti wordmark font.
+  - Lint and type-check are clean; dev server routes return 200.
+- [x] **Revision — light "Miami" palette** (request: switch to a lighter color scheme):
+  - Tokens in `app/globals.css` are now named by role instead of by card element:
+    - `canvas` `#fff8f1` (warm sand page background), `surface` `#fff` (cards, footer), `surface-alt` `#fdf0f4` (alternating home sections)
+    - `fg` `#2a1846` (text), `muted` `#6e5d86` (secondary text)
+    - Accents: `pink` `#e0177a` (primary), `aqua` `#10c2c9`, `coral` `#ff8a5b`, `sun` `#ffc94d`, `grape` `#6c2bd9`
+    - This replaces the earlier `ink`/`paper`/`cobalt`/`red`/`gold` tokens.
+  - Pink was deepened from `#ff2f8e` so white button text stays readable (≈4.6:1 contrast). Buttons hover to `grape`, not `aqua`, for the same reason.
+  - New helpers: `.sunset` (pink→coral→sun gradient, used as the slide image placeholder) and `.sunset-ocean` (grape→pink→coral→aqua with retro stripes, used for the hero panel and the logo tile). They replace `.split-back`.
+  - Kept true black/white: the Parental Advisory label in the Karen dialog. The dialog backdrop is now a grape tint.
+  - Lint and type-check are clean; dev server routes return 200.
+- [x] **Revision — subdued light palette** (feedback: Miami was too much; wanted light but more subdued). This replaces the Miami palette above.
+  - Tokens in `app/globals.css`:
+    - Neutrals: `canvas` `#f7f6f3` (warm off-white), `surface` `#fff`, `surface-alt` `#efede8`
+    - Text: `fg` `#1f1e22`, `muted` `#64626b`
+    - Accents: `accent` `#a8433b` (muted brick red, a nod to the card red), `accent-strong` `#84322b` (hover), `slate` `#5a6b85` (dusty slate blue, a nod to the card frames; used for focus rings)
+    - Accents are named by role, so the palette can change again without touching components.
+  - Removed the `pink`/`aqua`/`coral`/`sun`/`grape` tokens and the `.sunset` / `.sunset-ocean` gradients.
+  - Slide image placeholders and the hero side panel are flat `surface-alt`. The logo tile is a small dark/white split.
+  - "Learn More" buttons: brick red with white text (≈6.5:1 contrast), no longer uppercase. Dialog backdrop: a soft dark tint.
+  - Lint and type-check are clean; dev server routes return 200.
+- [x] **Dark mode toggle** (request: add a toggle for dark mode):
+  - **Dark tokens** in `app/globals.css`, under `:root[data-theme="dark"]`. Same role names, warm charcoal base:
+    - `canvas` `#161519`, `surface` `#1f1e23`, `surface-alt` `#29282e`
+    - `fg` `#ecebe8`, `muted` `#a3a1a9`
+    - `accent` `#d9675d`, `accent-strong` `#e8867d`, `slate` `#8fa0bd`
+    - The accent is lighter in dark mode so accent-colored text stays readable on charcoal.
+  - **New `on-accent` token** for text on accent backgrounds: white in light mode, charcoal in dark mode. It's used on the buttons, the cart badge, the active nav link and the footer link hover. This replaced the hardcoded `text-white` (the Parental Advisory label stays true black and white).
+  - **`dark:` variant** is remapped with `@custom-variant dark` to follow `<html data-theme="dark">`, so it tracks the toggle rather than only the OS setting.
+  - **No-JS fallback**: `@media (prefers-color-scheme: dark)` applies the dark tokens when no `data-theme` is set.
+  - **`components/ThemeToggle.tsx`** (client): a moon/sun button in the header, next to the cart.
+    - It flips `data-theme` on `<html>` and saves the choice to `localStorage` (`pnh-theme`).
+    - The icon swaps with CSS only (`dark:hidden` / `dark:block`), so server and client markup always match.
+  - **No flash on load**, following the bundled Next docs guide `01-app/02-guides/preventing-flash-before-hydration.md`:
+    - An inline script in `<head>` (`app/layout.tsx`) applies the saved theme, or else the OS preference, before first paint. `<html>` has `suppressHydrationWarning`.
+    - The script is rendered through `components/InlineScript.tsx` (client), which outputs `text/javascript` on the server and `text/plain` on the client. That avoids React's "Encountered a script tag" dev warning, which showed up with a plain `<script>`.
+  - Gotcha: stopping the background `npm run dev` task left the `node` server running on port 3000, and its file watcher missed a scripted write to `globals.css`. Killing the stale process and re-saving the file fixed it.
+  - Lint and type-check are clean; `/`, `/Products`, `/Members` and `/Rules` return 200; the compiled CSS contains the dark rules.
+- [x] **Revision — lighter charcoal** (feedback: dark mode too dark). Dark tokens changed:
+  - `canvas` `#161519` → `#2a292f`, `surface` `#1f1e23` → `#34333a`, `surface-alt` `#29282e` → `#3c3b43`
+  - `muted` → `#b4b2ba`
+  - `accent` → `#e07a70` and `accent-strong` → `#eb968e`, lifted so small accent text stays ≥4.5:1 on the lighter background
+  - `on-accent` → `#2a292f`
+  - Applied to both the `[data-theme="dark"]` block and the OS-preference fallback.
+  - Gotcha: `sed -i` writes weren't picked up by the dev server's file watcher (not even after `touch`), so the dev server was restarted. Prefer editor-style edits for files the dev server watches.
+- [ ] **Visual review**: not done yet. Run `npm run dev` and check the layout at phone width and on desktop.
+
+### Not done yet (next features)
+- Cart state and a live count on the cart badge; Add to Cart on `/Products`.
+- Membership signup form on `/Members#Join`.
+- Real card art, logo, and Karen card image (drop into `public/` and swap the placeholders).
+- Real copy in `lib/site.ts` and on the pages.
