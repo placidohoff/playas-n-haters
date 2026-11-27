@@ -1,0 +1,6 @@
+# Menu Subpages
+- When hovered, the main menu items should reveal the subpages if applicable.
+
+# Home Splash
+- I would like the top section of home to take up more of the height of screen. A background image should show. Image currently at: @screenshots/splash-2.png
+- Update the wording, on the splash section if possible. Sounds too generic. 

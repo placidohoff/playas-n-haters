@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import splash from "@/public/images/splash.png";
 import KarenDialog from "@/components/KarenDialog";
 import SlideCarousel from "@/components/SlideCarousel";
 import SlideCard from "@/components/SlideCard";
@@ -10,26 +12,40 @@ export default function Home() {
       <KarenDialog />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-fg/10">
-        <div aria-hidden className="absolute inset-y-0 right-0 hidden w-1/3 bg-surface-alt md:block" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Starter decks out now</p>
-          <h1 className="mt-3 max-w-xl font-tag text-5xl leading-[1.05] sm:text-6xl">
-            Playas<span className="text-accent">&amp;</span>Haters
+      <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-black text-white">
+        <Image
+          src={splash}
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="hero-fade -z-20 object-cover object-[45%_30%]"
+        />
+        {/* Darken the bottom/left so the copy reads over a busy image */}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/60 to-black/10 md:bg-gradient-to-r md:from-black/90 md:via-black/50 md:to-transparent"
+        />
+        <div className="hero-rise mx-auto w-full max-w-6xl px-4 pb-12 pt-40 sm:pb-20">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">Starter decks out now</p>
+          <h1 className="mt-3 max-w-xl font-tag text-5xl leading-[1.05] drop-shadow-lg sm:text-7xl">
+            Playas<span className="text-amber-300">&amp;</span>Haters
           </h1>
-          <p className="mt-4 max-w-md text-lg text-muted">
-            The first Urban Social Trading Card Game. Collect jewelry, rides, gear, homeys and honeys — and hate on
-            the competition.
+          <p className="mt-4 max-w-md text-xl font-semibold sm:text-2xl">
+            Stack your chains, your whip, your crew. Then watch somebody try to take it.
+          </p>
+          <p className="mt-3 max-w-md text-base text-white/80">
+            The first urban social trading card game. Every flex invites a hater. Be the top Playa and eliminate the competition.  
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/Products#StarterDeck" className="btn-learn px-6 py-3">
-              Shop Starter Decks
+              Get a Starter Deck
             </Link>
             <Link
               href="/Rules"
-              className="inline-flex items-center rounded-full border border-fg/40 px-6 py-3 text-sm font-bold uppercase tracking-wide hover:bg-fg hover:text-canvas"
+              className="inline-flex items-center rounded-full border border-white/60 px-6 py-3 text-sm font-bold uppercase tracking-wide hover:bg-white hover:text-black"
             >
-              How to Play
+              Learn the Game
             </Link>
           </div>
         </div>
