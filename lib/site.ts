@@ -29,12 +29,15 @@ export type HomeSection = {
   blurb: string;
   route: string;
   slides: Slide[];
+  /** "cards" (default): a row of cards; "banner": one full-width slide at a time */
+  display?: "cards" | "banner";
 };
 
 export const homeSections: HomeSection[] = [
   {
     id: "announcements",
     heading: "Game Announcements",
+    display: "banner",
     blurb: "Fresh drops, sample cards, tournaments and press — flip through.",
     route: "/Announcement",
     slides: [

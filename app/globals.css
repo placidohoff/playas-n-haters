@@ -97,6 +97,11 @@ html {
   display: none;
 }
 
+/* Announcement art: every edge fades into whatever background is behind it */
+.fade-edge {
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+}
+
 /* Home splash: image fades up from black, then the copy rises in */
 @keyframes hero-fade {
   from { opacity: 0; transform: scale(1.04); }
