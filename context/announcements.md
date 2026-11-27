@@ -30,3 +30,18 @@ Branch `feature/announcements`.
 - **Seamless card carousels** (`components/SlideCard.tsx`, other home sections): removed the card border and white background. The image placeholder is now a rounded `bg-fg/[0.06]` tile, which shows on both the plain and alternating section backgrounds and darkens on hover. The text sits on the section background.
 - **Checked** with headless-Chrome screenshots at 1280px and 390px, in light and dark.
 - **Gotcha**: the dev server missed a `globals.css` change again, this time one made with the Edit tool. Stopping it, deleting `.next/dev` and restarting fixed it.
+
+### Revision: booster packs look like real card packs
+- Redrew the `BoosterPacks` art in `components/AnnouncementArt.tsx`. The old packs looked like tickets.
+- Each pack now has:
+  - crimped heat-seal strips at the top and bottom, with serrated edges and ridge lines
+  - a wrapper with slightly bowed sides, edge shading and diagonal foil glints
+  - a tear notch
+  - a "PLAYAS&HATERS / TRADING CARD GAME" logo
+  - a round art window
+  - a series banner and a "BOOSTER · 10 CARDS" line
+- Packs:
+  - **Manosphere**: brick red, with a red/blue pill in the window.
+  - **Stimulus**: slate, with a stack of cash in the window.
+- Details printed on the pack (logo outline, series banner) use a fixed dark `INK` color, so they stay readable in dark mode, where `--fg` turns light.
+- Checked with screenshots at 1280px (light and dark) and 390px.

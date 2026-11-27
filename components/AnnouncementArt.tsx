@@ -6,6 +6,8 @@
 
 const GOLD = "#d4a640";
 const GOLD_LIGHT = "#f1d27a";
+/** Fixed dark ink for printed-on-pack details, so they read the same in both themes */
+const INK = "#1f1e22";
 
 const tag = { fontFamily: "var(--font-marker), sans-serif" } as const;
 
@@ -97,23 +99,135 @@ function Tournament() {
   );
 }
 
-function Pack({ x, rot, label, color }: { x: number; rot: number; label: string; color: string }) {
+/** Serrated heat-seal edge: teeth along y0 pointing away from the pack body (dir = -1 up, 1 down). */
+function crimpEdge(y0: number, dir: number) {
+  const pts: string[] = [];
+  for (let x = -90, i = 0; x <= 90; x += 7.5, i++) pts.push(`${x} ${i % 2 ? y0 + dir * 7 : y0}`);
+  return pts.join(" L");
+}
+
+function PillArt() {
   return (
-    <g transform={`translate(${x} 235) rotate(${rot})`}>
+    <g transform="rotate(-35)">
+      <path d="M-46 -17 A17 17 0 0 0 -46 17 L0 17 L0 -17Z" fill="#d9443a" stroke="var(--fg)" strokeWidth="4" />
+      <path d="M46 -17 A17 17 0 0 1 46 17 L0 17 L0 -17Z" fill="#3d6fd1" stroke="var(--fg)" strokeWidth="4" />
+      <rect x="-40" y="-11" width="30" height="5" rx="2.5" fill="#ffffff" opacity="0.5" />
+      <rect x="8" y="-11" width="30" height="5" rx="2.5" fill="#ffffff" opacity="0.5" />
+    </g>
+  );
+}
+
+function CashArt() {
+  return (
+    <g>
+      {[14, 7, 0].map((d) => (
+        <g key={d} transform={`translate(${d - 7} ${d - 10}) rotate(-8)`}>
+          <rect x="-40" y="-20" width="80" height="40" rx="4" fill="#6aa86a" stroke="var(--fg)" strokeWidth="3" />
+          <rect x="-33" y="-13" width="66" height="26" rx="3" fill="none" stroke="#2f5e33" strokeWidth="2" />
+          <circle r="10" fill="#c8e2c0" stroke="#2f5e33" strokeWidth="2" />
+          <text y="6" textAnchor="middle" fontSize="16" fontWeight="900" fill="#2f5e33">
+            $
+          </text>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** A trading-card booster pack: crimped foil wrapper, logo, art window, series name. */
+function Pack({
+  id,
+  x,
+  rot,
+  series,
+  color,
+  art,
+}: {
+  id: string;
+  x: number;
+  rot: number;
+  series: string;
+  color: string;
+  art: React.ReactNode;
+}) {
+  const ridges = Array.from({ length: 23 }, (_, i) => -84 + i * 7.6);
+  return (
+    <g transform={`translate(${x} 228) rotate(${rot})`}>
+      <defs>
+        <linearGradient id={`${id}-foil`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="38%" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="46%" stopColor="#ffffff" stopOpacity="0.45" />
+          <stop offset="54%" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="70%" stopColor="#ffffff" stopOpacity="0.18" />
+          <stop offset="76%" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.28" />
+          <stop offset="18%" stopColor="#000000" stopOpacity="0" />
+          <stop offset="82%" stopColor="#000000" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.28" />
+        </linearGradient>
+      </defs>
+
+      {/* crimped seals, top and bottom */}
       <path
-        d="M-85 -150 L-70 -165 L-55 -150 L-40 -165 L-25 -150 L-10 -165 L5 -150 L20 -165 L35 -150 L50 -165 L65 -150 L85 -165 L85 165 L65 150 L50 165 L35 150 L20 165 L5 150 L-10 165 L-25 150 L-40 165 L-55 150 L-70 165 L-85 150Z"
+        d={`M${crimpEdge(-158, -1)} L90 -132 L-90 -132Z`}
+        fill={color}
+        stroke="var(--fg)"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <path
+        d={`M${crimpEdge(158, 1)} L90 132 L-90 132Z`}
+        fill={color}
+        stroke="var(--fg)"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <g stroke="#000000" strokeOpacity="0.25" strokeWidth="2">
+        {ridges.map((rx) => (
+          <g key={rx}>
+            <line x1={rx} y1="-156" x2={rx} y2="-134" />
+            <line x1={rx} y1="134" x2={rx} y2="156" />
+          </g>
+        ))}
+      </g>
+
+      {/* pillowed body: sides bow out slightly like a sealed wrapper */}
+      <path
+        d="M-88 -132 Q-97 0 -88 132 L88 132 Q97 0 88 -132Z"
         fill={color}
         stroke="var(--fg)"
         strokeWidth="5"
         strokeLinejoin="round"
       />
-      <path d="M-85 -60 L85 -110 L85 -70 L-85 -20Z" fill="#ffffff" opacity="0.18" />
-      <rect x="-62" y="-20" width="124" height="90" rx="10" fill="var(--canvas)" stroke="var(--fg)" strokeWidth="4" />
-      <text x="0" y="40" textAnchor="middle" fontSize="40" style={tag} fill="var(--fg)">
-        {label}
+      <path d="M-88 -132 Q-97 0 -88 132 L88 132 Q97 0 88 -132Z" fill={`url(#${id}-shade)`} />
+      <path d="M-88 -132 Q-97 0 -88 132 L88 132 Q97 0 88 -132Z" fill={`url(#${id}-foil)`} />
+
+      {/* tear notch */}
+      <path d="M-91 -124 L-80 -119 L-91 -114Z" fill="var(--fg)" />
+
+      {/* logo */}
+      <text x="0" y="-100" textAnchor="middle" fontSize="21" style={tag} fill="#ffffff" stroke={INK} strokeWidth="1">
+        PLAYAS&amp;HATERS
       </text>
-      <text x="0" y="120" textAnchor="middle" fontSize="16" fontWeight="800" letterSpacing="4" fill="#ffffff">
-        BOOSTER
+      <text x="0" y="-80" textAnchor="middle" fontSize="10" fontWeight="800" letterSpacing="3" fill="#ffffff">
+        TRADING CARD GAME
+      </text>
+
+      {/* art window */}
+      <circle cy="-8" r="56" fill="var(--canvas)" stroke="var(--fg)" strokeWidth="4" />
+      <circle cy="-8" r="48" fill="none" stroke={GOLD} strokeWidth="3" strokeDasharray="6 5" />
+      <g transform="translate(0 -8)">{art}</g>
+
+      {/* series banner */}
+      <path d="M-84 62 L84 62 L76 78 L84 94 L-84 94 L-76 78Z" fill={INK} />
+      <text x="0" y="86" textAnchor="middle" fontSize="19" style={tag} fill={GOLD_LIGHT}>
+        {series}
+      </text>
+      <text x="0" y="118" textAnchor="middle" fontSize="11" fontWeight="800" letterSpacing="2" fill="#ffffff">
+        BOOSTER · 10 CARDS
       </text>
     </g>
   );
@@ -128,16 +242,16 @@ function Boosters() {
           <line key={i} x1={-100 + i * 70} y1="450" x2={100 + i * 70} y2="0" />
         ))}
       </g>
-      <Pack x={300} rot={-10} label="PILL" color="var(--accent)" />
-      <Pack x={500} rot={9} label="CASH" color="var(--slate)" />
-      <g transform="translate(640 95) rotate(12)">
-        <circle r="52" fill={GOLD} stroke="var(--fg)" strokeWidth="5" />
-        <text y="13" textAnchor="middle" fontSize="36" style={tag} fill="var(--fg)">
+      <Pack id="bp-pill" x={295} rot={-9} series="MANOSPHERE" color="var(--accent)" art={<PillArt />} />
+      <Pack id="bp-cash" x={515} rot={8} series="STIMULUS" color="var(--slate)" art={<CashArt />} />
+      <g transform="translate(640 92) rotate(12)">
+        <circle r="46" fill={GOLD} stroke="var(--fg)" strokeWidth="5" />
+        <text y="12" textAnchor="middle" fontSize="32" style={tag} fill="var(--fg)">
           NEW
         </text>
       </g>
       <Sparkle x={160} y={110} s={1.5} />
-      <Sparkle x={700} y={360} s={1.3} />
+      <Sparkle x={690} y={370} s={1.3} />
       <Sparkle x={130} y={370} s={1} color="var(--accent)" />
     </>
   );
