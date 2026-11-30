@@ -161,10 +161,53 @@ export const kickstarter = {
   ] satisfies RewardTier[],
 };
 
-export const socialLinks = [
-  { label: "Instagram", href: "#" },
-  { label: "TikTok", href: "#" },
-  { label: "YouTube", href: "#" },
-  { label: "X", href: "#" },
-  { label: "Facebook", href: "#" },
+/* ---------- Footer ---------- */
+
+export type SocialPlatform = "instagram" | "tiktok" | "youtube" | "x" | "facebook";
+
+/** Accounts don't exist yet: swap each `href` for the real profile URL. */
+export const socialLinks: { platform: SocialPlatform; label: string; href: string }[] = [
+  { platform: "instagram", label: "Instagram", href: "#" },
+  { platform: "tiktok", label: "TikTok", href: "#" },
+  { platform: "youtube", label: "YouTube", href: "#" },
+  { platform: "x", label: "X", href: "#" },
+  { platform: "facebook", label: "Facebook", href: "#" },
+];
+
+export const footerColumns: { heading: string; links: NavItem[] }[] = [
+  {
+    heading: "Shop",
+    links: [
+      { href: "/Products#StarterDeck", label: "Starter Decks" },
+      { href: "/Products#ManosphereBooster", label: "Boosters" },
+      { href: "/Products#Sleeves", label: "Sleeves" },
+      { href: "/Products#ChallengeBox", label: "Challenge Box" },
+      { href: cartHref, label: "Cart" },
+    ],
+  },
+  {
+    heading: "Play",
+    links: [
+      { href: "/Rules", label: "How to Play" },
+      { href: "/NewPlayers", label: "New Players" },
+      { href: "/Rules#TeamRules", label: "Team Rules" },
+      { href: "/Announcement#TenKTournament", label: "Tournaments" },
+    ],
+  },
+  {
+    heading: "Community",
+    links: [
+      { href: "/News#Kickstarter", label: "Kickstarter" },
+      { href: "/Members", label: "Membership" },
+      { href: "/Distributor", label: "Distributors" },
+      { href: "/music", label: "Soundtrack" },
+      { href: "/Contact", label: "Contact Us" },
+    ],
+  },
+];
+
+export const legalLinks: NavItem[] = [
+  { href: "/Privacy", label: "Privacy Policy" },
+  { href: "/Terms", label: "Terms of Use" },
+  { href: "/Contact#Shipping", label: "Shipping & Returns" },
 ];
