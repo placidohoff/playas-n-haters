@@ -1,5 +1,5 @@
 /**
- * Vector placeholder art for announcement slides, keyed by slide anchor.
+ * Vector placeholder art for banner slides (announcements, about), keyed by slide anchor.
  * Colors come from the theme tokens, so the art follows light/dark mode.
  * Replace with real artwork when it's available.
  */
@@ -407,14 +407,248 @@ function PressRelease() {
   );
 }
 
+/* ---------- About section ---------- */
+
+/** A face-up card in a fan: colored art panel with an icon, plus a name strip. */
+function FaceCard({
+  rot,
+  dx,
+  color,
+  name,
+  children,
+}: {
+  rot: number;
+  dx: number;
+  color: string;
+  name: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <g transform={`translate(${400 + dx} 440) rotate(${rot}) translate(0 -205)`}>
+      <rect x="-80" y="-115" width="160" height="230" rx="14" fill="var(--surface)" stroke="var(--fg)" strokeWidth="5" />
+      <rect x="-66" y="-101" width="132" height="120" rx="6" fill={color} opacity="0.9" />
+      <g transform="translate(0 -41)">{children}</g>
+      <rect x="-66" y="30" width="132" height="26" rx="4" fill={INK} />
+      <text x="0" y="50" textAnchor="middle" fontSize="18" style={tag} fill={GOLD_LIGHT}>
+        {name}
+      </text>
+      <rect x="-66" y="66" width="110" height="8" rx="3" fill="var(--fg)" opacity="0.35" />
+      <rect x="-66" y="82" width="124" height="8" rx="3" fill="var(--fg)" opacity="0.35" />
+    </g>
+  );
+}
+
+function ChainIcon() {
+  const links = Array.from({ length: 9 }, (_, i) => {
+    const t = (i / 8) * Math.PI;
+    return { x: -44 * Math.cos(t), y: -34 + 40 * Math.sin(t), a: (t * 180) / Math.PI - 90 };
+  });
+  return (
+    <g>
+      {links.map((l, i) => (
+        <ellipse
+          key={i}
+          cx={l.x}
+          cy={l.y}
+          rx="9"
+          ry="5.5"
+          fill="none"
+          stroke={GOLD_LIGHT}
+          strokeWidth="4"
+          transform={`rotate(${l.a} ${l.x} ${l.y})`}
+        />
+      ))}
+      <circle cy="22" r="20" fill={GOLD} stroke={INK} strokeWidth="3" />
+      <text y="30" textAnchor="middle" fontSize="24" fontWeight="900" fill={INK}>
+        $
+      </text>
+    </g>
+  );
+}
+
+function CarIcon() {
+  return (
+    <g transform="translate(0 6)">
+      <path
+        d="M-56 12 L-56 -4 L-34 -9 L-20 -30 L24 -30 L40 -9 L56 -5 L56 12Z"
+        fill={GOLD_LIGHT}
+        stroke={INK}
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <path d="M-14 -24 L-2 -24 L-2 -10 L-26 -10Z M6 -24 L20 -24 L31 -10 L6 -10Z" fill={INK} opacity="0.75" />
+      <circle cx="-30" cy="14" r="12" fill={INK} />
+      <circle cx="30" cy="14" r="12" fill={INK} />
+      <circle cx="-30" cy="14" r="5" fill={GOLD} />
+      <circle cx="30" cy="14" r="5" fill={GOLD} />
+    </g>
+  );
+}
+
+/** Head-and-shoulders silhouette, centered on the shoulders' base. */
+function Bust({ color, s = 1 }: { color: string; s?: number }) {
+  return (
+    <g transform={`scale(${s})`}>
+      <path d="M-70 60 Q-70 -6 0 -6 Q70 -6 70 60Z" fill={color} stroke="var(--fg)" strokeWidth="5" strokeLinejoin="round" />
+      <circle cy="-48" r="36" fill={color} stroke="var(--fg)" strokeWidth="5" />
+    </g>
+  );
+}
+
+function TheGame() {
+  return (
+    <>
+      <Backdrop id="ov" />
+      <g opacity="0.12" stroke="var(--fg)" strokeWidth="3" fill="none">
+        {[90, 150, 210, 270].map((r) => (
+          <circle key={r} cx="400" cy="240" r={r} />
+        ))}
+      </g>
+      <FaceCard rot={-20} dx={-70} color="var(--slate)" name="ICE">
+        <ChainIcon />
+      </FaceCard>
+      <FaceCard rot={20} dx={70} color="var(--accent)" name="HOMEY">
+        <g transform="translate(0 4)">
+          <Bust color={GOLD_LIGHT} s={0.62} />
+        </g>
+      </FaceCard>
+      <FaceCard rot={0} dx={0} color={GOLD} name="WHIP">
+        <CarIcon />
+      </FaceCard>
+      <Sparkle x={170} y={110} s={1.5} />
+      <Sparkle x={640} y={100} s={1.2} />
+      <Sparkle x={660} y={360} s={1.1} color="var(--accent)" />
+      <Sparkle x={140} y={350} s={1} />
+    </>
+  );
+}
+
+function BuildDeck() {
+  return (
+    <>
+      <Backdrop id="dc" />
+      <g opacity="0.12" fill="var(--fg)">
+        {Array.from({ length: 60 }, (_, i) => (
+          <circle key={i} cx={(i % 12) * 70 + 15} cy={Math.floor(i / 12) * 95 + 30} r="5" />
+        ))}
+      </g>
+      {/* starter deck: a thick stack of card backs */}
+      <g transform="translate(250 235) rotate(-6)">
+        {[24, 18, 12, 6].map((d) => (
+          <rect
+            key={d}
+            x={-85 + d}
+            y={-120 + d}
+            width="170"
+            height="240"
+            rx="14"
+            fill="var(--surface)"
+            stroke="var(--fg)"
+            strokeWidth="4"
+          />
+        ))}
+        <rect x="-85" y="-120" width="170" height="240" rx="14" fill="var(--surface)" stroke="var(--fg)" strokeWidth="5" />
+        <rect x="-71" y="-106" width="142" height="212" rx="8" fill="var(--slate)" opacity="0.85" />
+        <rect
+          x="-71"
+          y="-106"
+          width="142"
+          height="212"
+          rx="8"
+          fill="none"
+          stroke={GOLD}
+          strokeWidth="3"
+          strokeDasharray="10 6"
+        />
+        <text x="0" y="30" textAnchor="middle" fontSize="96" style={tag} fill={GOLD_LIGHT} stroke="var(--fg)" strokeWidth="2">
+          50
+        </text>
+        <rect x="-60" y="56" width="120" height="28" rx="4" fill={INK} />
+        <text x="0" y="76" textAnchor="middle" fontSize="15" fontWeight="900" letterSpacing="2" fill="#ffffff">
+          STARTER DECK
+        </text>
+      </g>
+      {/* plus */}
+      <g transform="translate(412 228)">
+        <circle r="30" fill={GOLD} stroke="var(--fg)" strokeWidth="5" />
+        <path d="M-14 0 H14 M0 -14 V14" stroke="var(--fg)" strokeWidth="7" strokeLinecap="round" />
+      </g>
+      {/* booster to customize with, a little smaller than the deck */}
+      <g transform="translate(570 228) scale(0.82) translate(-570 -228)">
+        <Pack id="dc-pack" x={570} rot={8} series="CUSTOMIZE" color="var(--accent)" art={<CashArt />} />
+      </g>
+      <Sparkle x={130} y={90} s={1.3} />
+      <Sparkle x={700} y={80} s={1.2} color="var(--accent)" />
+      <Sparkle x={700} y={380} s={1.4} />
+    </>
+  );
+}
+
+function Teams() {
+  return (
+    <>
+      <Backdrop id="tm" />
+      <g opacity="0.15" stroke="var(--fg)" strokeWidth="3">
+        {Array.from({ length: 14 }, (_, i) => (
+          <line key={i} x1={-100 + i * 70} y1="450" x2={100 + i * 70} y2="0" />
+        ))}
+      </g>
+      {/* the crew, shoulder to shoulder */}
+      {/* kept above y≈380 so the edge fade doesn't swallow the table */}
+      <g transform="translate(305 278)">
+        <Bust color="var(--slate)" s={1.1} />
+      </g>
+      <g transform="translate(495 278)">
+        <Bust color="var(--accent)" s={1.1} />
+      </g>
+      {/* table edge with a few cards laid down */}
+      <path
+        d="M70 450 L70 356 Q400 300 730 356 L730 450Z"
+        fill="var(--surface)"
+        stroke="var(--fg)"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      {[-105, -35, 35, 105].map((dx, i) => (
+        <rect
+          key={dx}
+          x={400 + dx - 22}
+          y="326"
+          width="44"
+          height="62"
+          rx="6"
+          fill={i % 2 ? "var(--accent)" : "var(--slate)"}
+          stroke="var(--fg)"
+          strokeWidth="3"
+          transform={`rotate(${dx / 7} ${400 + dx} 357)`}
+        />
+      ))}
+      <text x="400" y="118" textAnchor="middle" fontSize="92" style={tag} fill="var(--fg)" transform="translate(5 5)">
+        2 VS 2
+      </text>
+      <text x="400" y="118" textAnchor="middle" fontSize="92" style={tag} fill="url(#tm-gold)" stroke="var(--fg)" strokeWidth="3">
+        2 VS 2
+      </text>
+      <Sparkle x={150} y={120} s={1.4} />
+      <Sparkle x={660} y={150} s={1.2} color="var(--accent)" />
+      <Sparkle x={170} y={300} s={1} />
+    </>
+  );
+}
+
 const art: Record<string, () => React.JSX.Element> = {
+  // Announcements
   TenKTournament: Tournament,
   BoosterPacks: Boosters,
   SampleCards: SampleCards,
   PressRelease: PressRelease,
+  // About
+  Overview: TheGame,
+  DeckConstruction: BuildDeck,
+  TeamRules: Teams,
 };
 
-export default function AnnouncementArt({ anchor, className }: { anchor: string; className?: string }) {
+export default function BannerArt({ anchor, className }: { anchor: string; className?: string }) {
   const Art = art[anchor];
   return (
     <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden className={className}>

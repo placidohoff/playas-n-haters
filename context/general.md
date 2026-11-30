@@ -7,3 +7,6 @@
 
 # Announcements
 - The announcements section should not be cards. One announcement at a time which takes the whole width, but arrows to slide left or right.
+
+# About
+- The about section should be seamless also like the announcements section. Show one slide at a time taking up the whole width with sliders.

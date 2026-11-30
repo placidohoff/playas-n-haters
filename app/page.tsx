@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import splash from "@/public/images/splash.png";
-import AnnouncementSlider from "@/components/AnnouncementSlider";
+import BannerSlider from "@/components/BannerSlider";
 import KarenDialog from "@/components/KarenDialog";
 import SlideCarousel from "@/components/SlideCarousel";
 import SlideCard from "@/components/SlideCard";
@@ -73,7 +73,12 @@ export default function Home() {
             </div>
 
             {section.display === "banner" ? (
-              <AnnouncementSlider label={section.heading} slides={section.slides} route={section.route} />
+              <BannerSlider
+                label={section.heading}
+                itemLabel={section.itemLabel ?? "Slide"}
+                slides={section.slides}
+                route={section.route}
+              />
             ) : (
               <SlideCarousel label={section.heading}>
                 {section.slides.map((slide, j) => (

@@ -31,6 +31,8 @@ export type HomeSection = {
   slides: Slide[];
   /** "cards" (default): a row of cards; "banner": one full-width slide at a time */
   display?: "cards" | "banner";
+  /** banner only: eyebrow above each slide's title, e.g. "Announcement" -> "Announcement 2 / 4" */
+  itemLabel?: string;
 };
 
 export const homeSections: HomeSection[] = [
@@ -38,6 +40,7 @@ export const homeSections: HomeSection[] = [
     id: "announcements",
     heading: "Game Announcements",
     display: "banner",
+    itemLabel: "Announcement",
     blurb: "Fresh drops, sample cards, tournaments and press — flip through.",
     route: "/Announcement",
     slides: [
@@ -50,6 +53,8 @@ export const homeSections: HomeSection[] = [
   {
     id: "about",
     heading: "About Playas-n-Haters",
+    display: "banner",
+    itemLabel: "The Basics",
     blurb: "The first Urban Social Trading Card Game.",
     route: "/Rules",
     slides: [

@@ -1,21 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import AnnouncementArt from "@/components/AnnouncementArt";
+import BannerArt from "@/components/BannerArt";
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { Slide } from "@/lib/site";
 
 /**
- * Full-width announcement slider: one announcement at a time, with arrows on
- * either side to slide left or right (wrapping at the ends). Touch users can
- * also swipe, and the left/right arrow keys work when the slider has focus.
+ * Full-width banner slider: one slide at a time, with arrows on either side to
+ * slide left or right (wrapping at the ends). Touch users can also swipe, and
+ * the left/right arrow keys work when the slider has focus. Used by any home
+ * section with `display: "banner"` (announcements, about).
  */
-export default function AnnouncementSlider({
+export default function BannerSlider({
   label,
+  itemLabel,
   slides,
   route,
 }: {
   label: string;
+  /** eyebrow above each title: "{itemLabel} n / total" */
+  itemLabel: string;
   slides: Slide[];
   route: string;
 }) {
@@ -80,14 +84,14 @@ export default function AnnouncementSlider({
                 className="grid w-full shrink-0 md:grid-cols-2"
               >
                 {/* Vector placeholder art; its edges fade into the section background */}
-                <AnnouncementArt
+                <BannerArt
                   anchor={slide.anchor}
                   className="fade-edge aspect-[16/9] h-full w-full md:aspect-auto md:min-h-80"
                 />
 
                 <div className="flex flex-col justify-center gap-3 pb-2 pt-2 sm:px-16 md:py-8 md:pl-4 md:pr-16">
                   <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent">
-                    Announcement {i + 1} / {count}
+                    {itemLabel} {i + 1} / {count}
                   </p>
                   <h3 className="font-tag text-3xl leading-tight text-fg sm:text-4xl">{slide.title}</h3>
                   <p className="max-w-prose leading-relaxed text-muted">{slide.body}</p>
@@ -105,12 +109,17 @@ export default function AnnouncementSlider({
         <button
           type="button"
           onClick={prev}
-          aria-label="Previous announcement"
+          aria-label={`Previous slide in ${label}`}
           className={`${arrow} left-2 sm:-left-5`}
         >
           ‹
         </button>
-        <button type="button" onClick={next} aria-label="Next announcement" className={`${arrow} right-2 sm:-right-5`}>
+        <button
+          type="button"
+          onClick={next}
+          aria-label={`Next slide in ${label}`}
+          className={`${arrow} right-2 sm:-right-5`}
+        >
           ›
         </button>
       </div>
@@ -121,7 +130,7 @@ export default function AnnouncementSlider({
             key={i}
             type="button"
             aria-current={i === index ? "true" : undefined}
-            aria-label={`Go to announcement ${i + 1}`}
+            aria-label={`Go to slide ${i + 1} in ${label}`}
             onClick={() => go(i)}
             className={`h-2.5 rounded-full transition-all ${i === index ? "w-6 bg-accent" : "w-2.5 bg-fg/20 hover:bg-fg/40"}`}
           />

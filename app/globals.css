@@ -97,7 +97,7 @@ html {
   display: none;
 }
 
-/* Announcement art: every edge fades into whatever background is behind it */
+/* Banner slide art: every edge fades into whatever background is behind it */
 .fade-edge {
   mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
 }
