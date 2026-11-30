@@ -8,7 +8,11 @@ export default function Page() {
     <PlaceholderPage
       title="Distributors"
       intro="Benefits and requirements for official distributors."
-      sections={[{ id: "Benefits", heading: "Benefits" }, { id: "Requirements", heading: "Requirements" }]}
+      sections={[
+        { id: "Benefits", heading: "Benefits" },
+        { id: "Requirements", heading: "Requirements" },
+        { id: "Apply", heading: "Apply" },
+      ]}
     />
   );
 }

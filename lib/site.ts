@@ -40,6 +40,12 @@ export type HomeSection = {
   itemLabel?: string;
   /** list only: call-to-action panel next to the list */
   cta?: SectionCta;
+  /**
+   * list only: "start" (default) puts the list on the left and the panel on the
+   * right; "end" mirrors it (panel left, list right, numbers on the right).
+   * Applies from `lg` up; smaller screens always stack list then panel.
+   */
+  align?: "start" | "end";
 };
 
 export type SectionCta = {
@@ -114,12 +120,23 @@ export const homeSections: HomeSection[] = [
   {
     id: "distributor",
     heading: "Become a Distributor",
+    display: "list",
+    align: "end",
     blurb: "Stock the game in your shop and grow with us.",
     route: "/Distributor",
     slides: [
-      { anchor: "Benefits", title: "Distributor Perks", body: "Wholesale pricing, early access to new sets and promo support." },
-      { anchor: "Requirements", title: "Requirements", body: "Lorem ipsum dolor sit amet — a storefront, a minimum order and a love of the game." },
+      { anchor: "Benefits", title: "Wholesale Pricing", body: "Buy starter decks, boosters and sleeves at distributor rates." },
+      { anchor: "Benefits", title: "Early Access", body: "Get new sets and themed boosters on your shelves before release day." },
+      { anchor: "Benefits", title: "Promo Support", body: "Posters, display stands and tournament kits to bring players in." },
+      { anchor: "Requirements", title: "What We Look For", body: "Lorem ipsum dolor sit amet — a storefront, a minimum order and a love of the game." },
     ],
+    cta: {
+      anchor: "Apply",
+      title: "Put us on your shelves",
+      body: "Tell us about your shop and we'll get back to you with pricing and next steps.",
+      note: "Retail shops · game stores · pop-ups",
+      label: "Apply Now",
+    },
   },
 ];
 

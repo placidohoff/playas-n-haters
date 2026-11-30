@@ -75,7 +75,13 @@ export default function Home() {
             </div>
 
             {section.display === "list" ? (
-              <SectionList label={section.heading} slides={section.slides} route={section.route} cta={section.cta} />
+              <SectionList
+                label={section.heading}
+                slides={section.slides}
+                route={section.route}
+                cta={section.cta}
+                align={section.align}
+              />
             ) : section.display === "spotlight" ? (
               <KickstarterSpotlight slides={section.slides} route={section.route} />
             ) : section.display === "banner" ? (

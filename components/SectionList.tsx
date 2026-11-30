@@ -5,23 +5,36 @@ import type { SectionCta, Slide } from "@/lib/site";
  * Home section shown as a list instead of cards (`display: "list"`): plain
  * numbered rows (not links), plus an optional call-to-action panel.
  * The panel sits beside the list from `lg` up and below it on smaller screens.
+ * `align="end"` mirrors the desktop layout: panel left, list right, numbers on
+ * the right edge of each row.
  */
 export default function SectionList({
   label,
   slides,
   route,
   cta,
+  align = "start",
 }: {
   label: string;
   slides: Slide[];
   route: string;
   cta?: SectionCta;
+  align?: "start" | "end";
 }) {
+  const end = align === "end";
+  const grid = end ? "lg:grid-cols-[2fr_3fr]" : "lg:grid-cols-[3fr_2fr]";
+
   return (
-    <div className={cta ? "grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-start" : undefined}>
-      <ol aria-label={label} className="divide-y divide-fg/10 border-y border-fg/10">
+    <div className={cta ? `grid gap-8 lg:items-start ${grid}` : undefined}>
+      <ol
+        aria-label={label}
+        className={`divide-y divide-fg/10 border-y border-fg/10 ${end ? "lg:order-2 lg:text-right" : ""}`}
+      >
         {slides.map((slide, i) => (
-          <li key={`${slide.anchor}-${i}`} className="flex items-start gap-4 py-4 sm:gap-6 sm:py-5">
+          <li
+            key={`${slide.anchor}-${i}`}
+            className={`flex items-start gap-4 py-4 sm:gap-6 sm:py-5 ${end ? "lg:flex-row-reverse" : ""}`}
+          >
             <span aria-hidden className="w-10 shrink-0 font-tag text-3xl leading-none text-accent sm:w-14 sm:text-4xl">
               {String(i + 1).padStart(2, "0")}
             </span>

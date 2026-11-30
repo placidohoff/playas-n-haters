@@ -16,3 +16,6 @@
 
 # Membership
 - The membership section should not be cards but lists instead.
+
+# Distributor
+- Distributor section in a list with opposite alignemnt as the membership section.
