@@ -10,3 +10,7 @@
 
 # About
 - The about section should be seamless also like the announcements section. Show one slide at a time taking up the whole width with sliders.
+
+# News
+- For the news section, highlight the kickstarter for the online version.
+

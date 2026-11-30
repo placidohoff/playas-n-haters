@@ -1,5 +1,5 @@
 /**
- * Vector placeholder art for banner slides (announcements, about), keyed by slide anchor.
+ * Vector placeholder art for banner slides (announcements, about, news), keyed by slide anchor.
  * Colors come from the theme tokens, so the art follows light/dark mode.
  * Replace with real artwork when it's available.
  */
@@ -636,6 +636,106 @@ function Teams() {
   );
 }
 
+/* ---------- News section ---------- */
+
+/** Laptop with a playing card on screen, centered on the screen's middle. */
+function Laptop({ id }: { id: string }) {
+  return (
+    <g>
+      <rect x="-170" y="-115" width="340" height="215" rx="14" fill={INK} stroke="var(--fg)" strokeWidth="5" />
+      <rect x="-154" y="-99" width="308" height="183" rx="6" fill="var(--slate)" opacity="0.9" />
+      {/* the online table: two cards facing off */}
+      <g transform="translate(-58 -8) rotate(-8)">
+        <rect x="-40" y="-58" width="80" height="116" rx="8" fill="var(--surface)" stroke={INK} strokeWidth="3" />
+        <rect x="-32" y="-50" width="64" height="58" rx="4" fill="var(--accent)" />
+        <g transform="translate(0 -21) scale(0.55)">
+          <CarIcon />
+        </g>
+        <rect x="-32" y="16" width="64" height="12" rx="3" fill={INK} />
+      </g>
+      <g transform="translate(58 -8) rotate(8)">
+        <rect x="-40" y="-58" width="80" height="116" rx="8" fill="var(--surface)" stroke={INK} strokeWidth="3" />
+        <rect x="-32" y="-50" width="64" height="58" rx="4" fill={GOLD} />
+        <g transform="translate(0 -24) scale(0.5)">
+          <ChainIcon />
+        </g>
+        <rect x="-32" y="16" width="64" height="12" rx="3" fill={INK} />
+      </g>
+      <text x="0" y="4" textAnchor="middle" fontSize="30" style={tag} fill={`url(#${id}-gold)`} stroke={INK} strokeWidth="1.5">
+        VS
+      </text>
+      <path d="M-210 100 L210 100 L190 124 L-190 124Z" fill="var(--surface)" stroke="var(--fg)" strokeWidth="5" strokeLinejoin="round" />
+      <rect x="-30" y="100" width="60" height="8" rx="3" fill="var(--fg)" opacity="0.4" />
+    </g>
+  );
+}
+
+function Crowdfund() {
+  return (
+    <>
+      <Backdrop id="ks" />
+      <g transform="translate(400 250)" opacity="0.14">
+        {Array.from({ length: 24 }, (_, i) => (
+          <path key={i} d="M0 0 L-18 -420 L18 -420Z" fill="var(--fg)" transform={`rotate(${i * 15})`} />
+        ))}
+      </g>
+      <g transform="translate(400 170)">
+        <Laptop id="ks" />
+      </g>
+      {/* the backers, crowding in front of the screen; kept above the bottom fade */}
+      {[
+        { x: 215, c: "var(--accent)", s: 0.7 },
+        { x: 585, c: "var(--slate)", s: 0.7 },
+        { x: 300, c: GOLD_LIGHT, s: 0.8 },
+        { x: 500, c: "var(--accent)", s: 0.8 },
+        { x: 400, c: "var(--slate)", s: 0.9 },
+      ].map((b) => (
+        <g key={b.x} transform={`translate(${b.x} ${b.s === 0.9 ? 372 : b.s === 0.8 ? 362 : 352})`}>
+          <Bust color={b.c} s={b.s} />
+        </g>
+      ))}
+      {/* "back it" stamp */}
+      <g transform="translate(640 80) rotate(14)">
+        <circle r="54" fill={GOLD} stroke="var(--fg)" strokeWidth="5" />
+        <circle r="44" fill="none" stroke={INK} strokeWidth="2" strokeDasharray="6 5" />
+        <text y="-4" textAnchor="middle" fontSize="26" style={tag} fill={INK}>
+          BACK
+        </text>
+        <text y="24" textAnchor="middle" fontSize="26" style={tag} fill={INK}>
+          IT!
+        </text>
+      </g>
+      <Sparkle x={150} y={80} s={1.5} />
+      <Sparkle x={130} y={260} s={1} color="var(--accent)" />
+      <Sparkle x={690} y={250} s={1.2} />
+    </>
+  );
+}
+
+function GoingOnline() {
+  return (
+    <>
+      <Backdrop id="go" />
+      <g opacity="0.12" fill="var(--fg)">
+        {Array.from({ length: 60 }, (_, i) => (
+          <circle key={i} cx={(i % 12) * 70 + 15} cy={Math.floor(i / 12) * 95 + 30} r="5" />
+        ))}
+      </g>
+      <g transform="translate(400 205) scale(0.95)">
+        <Laptop id="go" />
+      </g>
+      {/* signal arcs */}
+      <g fill="none" stroke={GOLD} strokeWidth="7" strokeLinecap="round">
+        <path d="M640 120 Q670 90 700 120" />
+        <path d="M620 98 Q670 50 720 98" />
+        <circle cx="670" cy="140" r="8" fill={GOLD} stroke="none" />
+      </g>
+      <Sparkle x={140} y={100} s={1.4} />
+      <Sparkle x={680} y={360} s={1.2} color="var(--accent)" />
+    </>
+  );
+}
+
 const art: Record<string, () => React.JSX.Element> = {
   // Announcements
   TenKTournament: Tournament,
@@ -646,6 +746,9 @@ const art: Record<string, () => React.JSX.Element> = {
   Overview: TheGame,
   DeckConstruction: BuildDeck,
   TeamRules: Teams,
+  // News
+  Kickstarter: Crowdfund,
+  OnlineVersion: GoingOnline,
 };
 
 export default function BannerArt({ anchor, className }: { anchor: string; className?: string }) {

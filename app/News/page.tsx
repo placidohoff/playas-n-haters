@@ -8,7 +8,10 @@ export default function Page() {
     <PlaceholderPage
       title="Latest News"
       intro="Updates on the online version, the Kickstarter and more."
-      sections={[{ id: "OnlineVersion", heading: "Going Online" }, { id: "Kickstarter", heading: "Kickstarter Campaign" }]}
+      sections={[
+        { id: "Kickstarter", heading: "Kickstarter Campaign" },
+        { id: "OnlineVersion", heading: "Going Online" },
+      ]}
     />
   );
 }

@@ -29,8 +29,12 @@ export type HomeSection = {
   blurb: string;
   route: string;
   slides: Slide[];
-  /** "cards" (default): a row of cards; "banner": one full-width slide at a time */
-  display?: "cards" | "banner";
+  /**
+   * "cards" (default): a row of cards; "banner": one full-width slide at a time;
+   * "spotlight": the first slide is featured as a big callout (see `kickstarter`),
+   * the rest are listed underneath.
+   */
+  display?: "cards" | "banner" | "spotlight";
   /** banner only: eyebrow above each slide's title, e.g. "Announcement" -> "Announcement 2 / 4" */
   itemLabel?: string;
 };
@@ -66,11 +70,12 @@ export const homeSections: HomeSection[] = [
   {
     id: "news",
     heading: "Playas-n-Haters News",
+    display: "spotlight",
     blurb: "The online version is in development — and you can help build it.",
     route: "/News",
     slides: [
+      { anchor: "Kickstarter", title: "Build the online game with us", body: "We're taking Playas-n-Haters online, and we want the players in on it from day one. Back the Kickstarter to shape the cards, the modes and the rules, and get founder-only rewards." },
       { anchor: "OnlineVersion", title: "Going Online", body: "Lorem ipsum dolor sit amet. The digital version of the game is underway." },
-      { anchor: "Kickstarter", title: "Kickstarter", body: "Back the campaign and get in from the ground up." },
     ],
   },
   {
@@ -95,6 +100,27 @@ export const homeSections: HomeSection[] = [
     ],
   },
 ];
+
+/**
+ * Kickstarter campaign for the online version. Placeholder numbers until the
+ * campaign is live; swap `url` for the real campaign link when there is one.
+ */
+export type RewardTier = { pledge: number; name: string; perk: string };
+
+export const kickstarter = {
+  /** "upcoming" before launch, "live" while it's running, "funded" after */
+  status: "upcoming" as "upcoming" | "live" | "funded",
+  url: "/News#Kickstarter",
+  goal: 50000,
+  pledged: 0,
+  backers: 0,
+  launchLabel: "Launch date coming soon",
+  tiers: [
+    { pledge: 10, name: "Supporter", perk: "Your name in the online game's credits." },
+    { pledge: 35, name: "Founding Playa", perk: "Founder card in your online collection plus a physical starter deck." },
+    { pledge: 100, name: "Day One Crew", perk: "Closed beta access, an exclusive booster and everything above." },
+  ] satisfies RewardTier[],
+};
 
 export const socialLinks = [
   { label: "Instagram", href: "#" },
