@@ -32,11 +32,24 @@ export type HomeSection = {
   /**
    * "cards" (default): a row of cards; "banner": one full-width slide at a time;
    * "spotlight": the first slide is featured as a big callout (see `kickstarter`),
-   * the rest are listed underneath.
+   * the rest are listed underneath; "list": a numbered list of rows, with an
+   * optional call-to-action panel beside it (see `cta`).
    */
-  display?: "cards" | "banner" | "spotlight";
+  display?: "cards" | "banner" | "spotlight" | "list";
   /** banner only: eyebrow above each slide's title, e.g. "Announcement" -> "Announcement 2 / 4" */
   itemLabel?: string;
+  /** list only: call-to-action panel next to the list */
+  cta?: SectionCta;
+};
+
+export type SectionCta = {
+  /** anchor id on the section's route */
+  anchor: string;
+  title: string;
+  body: string;
+  /** e.g. a price line; placeholder until real pricing is set */
+  note?: string;
+  label: string;
 };
 
 export const homeSections: HomeSection[] = [
@@ -81,13 +94,22 @@ export const homeSections: HomeSection[] = [
   {
     id: "membership",
     heading: "Membership",
+    display: "list",
     blurb: "Members eat first. See what you get for joining.",
     route: "/Members",
     slides: [
       { anchor: "Benefits", title: "Monthly Giveaway", body: "A free booster pack every month, just for being a member." },
-      { anchor: "Benefits", title: "Decks & Invites", body: "Starter and themed decks plus free tournament invites." },
-      { anchor: "Join", title: "Join Now", body: "I want to be a member! Sign up in under a minute." },
+      { anchor: "Benefits", title: "Starter & Themed Decks", body: "Member drops of starter and themed decks before anyone else." },
+      { anchor: "Benefits", title: "Free Tournament Invites", body: "Your seat at the table is covered. Lorem ipsum dolor sit amet." },
+      { anchor: "Benefits", title: "Member Pricing", body: "Pay the member price on everything in the store." },
     ],
+    cta: {
+      anchor: "Join",
+      title: "I want to be a member!",
+      body: "Sign up in under a minute and your first booster ships with the next giveaway.",
+      note: "$9.99 / month · cancel anytime",
+      label: "Join Now",
+    },
   },
   {
     id: "distributor",

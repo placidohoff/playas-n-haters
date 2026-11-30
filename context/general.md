@@ -14,3 +14,5 @@
 # News
 - For the news section, highlight the kickstarter for the online version.
 
+# Membership
+- The membership section should not be cards but lists instead.

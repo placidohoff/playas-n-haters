@@ -4,6 +4,7 @@ import splash from "@/public/images/splash.png";
 import BannerSlider from "@/components/BannerSlider";
 import KarenDialog from "@/components/KarenDialog";
 import KickstarterSpotlight from "@/components/KickstarterSpotlight";
+import SectionList from "@/components/SectionList";
 import SlideCarousel from "@/components/SlideCarousel";
 import SlideCard from "@/components/SlideCard";
 import { homeSections } from "@/lib/site";
@@ -73,7 +74,9 @@ export default function Home() {
               </Link>
             </div>
 
-            {section.display === "spotlight" ? (
+            {section.display === "list" ? (
+              <SectionList label={section.heading} slides={section.slides} route={section.route} cta={section.cta} />
+            ) : section.display === "spotlight" ? (
               <KickstarterSpotlight slides={section.slides} route={section.route} />
             ) : section.display === "banner" ? (
               <BannerSlider
