@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { SectionCta, Slide } from "@/lib/site";
 
 /**
- * Home section shown as a list instead of cards (`display: "list"`): numbered
- * rows that each link to their anchor, plus an optional call-to-action panel.
+ * Home section shown as a list instead of cards (`display: "list"`): plain
+ * numbered rows (not links), plus an optional call-to-action panel.
  * The panel sits beside the list from `lg` up and below it on smaller screens.
  */
 export default function SectionList({
@@ -21,25 +21,14 @@ export default function SectionList({
     <div className={cta ? "grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-start" : undefined}>
       <ol aria-label={label} className="divide-y divide-fg/10 border-y border-fg/10">
         {slides.map((slide, i) => (
-          <li key={`${slide.anchor}-${i}`}>
-            <Link
-              href={`${route}#${slide.anchor}`}
-              className="group flex items-start gap-4 py-4 transition-colors hover:bg-fg/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate sm:gap-6 sm:py-5"
-            >
-              <span aria-hidden className="w-10 shrink-0 font-tag text-3xl leading-none text-accent sm:w-14 sm:text-4xl">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="flex flex-1 flex-col gap-1">
-                <span className="text-lg font-bold text-fg group-hover:text-accent">{slide.title}</span>
-                <span className="text-sm leading-relaxed text-muted sm:text-base">{slide.body}</span>
-              </span>
-              <span
-                aria-hidden
-                className="self-center pr-1 text-xl text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent"
-              >
-                »
-              </span>
-            </Link>
+          <li key={`${slide.anchor}-${i}`} className="flex items-start gap-4 py-4 sm:gap-6 sm:py-5">
+            <span aria-hidden className="w-10 shrink-0 font-tag text-3xl leading-none text-accent sm:w-14 sm:text-4xl">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="flex flex-1 flex-col gap-1">
+              <span className="text-lg font-bold text-fg">{slide.title}</span>
+              <span className="text-sm leading-relaxed text-muted sm:text-base">{slide.body}</span>
+            </span>
           </li>
         ))}
       </ol>
