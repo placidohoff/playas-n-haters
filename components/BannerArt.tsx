@@ -1,5 +1,6 @@
 /**
- * Vector placeholder art for banner slides (announcements, about, news), keyed by slide anchor.
+ * Vector placeholder art for banner slides (announcements, about, news) and store
+ * products, keyed by slide anchor / product id.
  * Colors come from the theme tokens, so the art follows light/dark mode.
  * Replace with real artwork when it's available.
  */
@@ -523,6 +524,47 @@ function TheGame() {
   );
 }
 
+/** Starter deck: a thick stack of card backs, centered on the origin (170×240). */
+function Deck({ color = "var(--slate)", label = "STARTER DECK" }: { color?: string; label?: string }) {
+  return (
+    <g>
+      {[24, 18, 12, 6].map((d) => (
+        <rect
+          key={d}
+          x={-85 + d}
+          y={-120 + d}
+          width="170"
+          height="240"
+          rx="14"
+          fill="var(--surface)"
+          stroke="var(--fg)"
+          strokeWidth="4"
+        />
+      ))}
+      <rect x="-85" y="-120" width="170" height="240" rx="14" fill="var(--surface)" stroke="var(--fg)" strokeWidth="5" />
+      <rect x="-71" y="-106" width="142" height="212" rx="8" fill={color} opacity="0.85" />
+      <rect
+        x="-71"
+        y="-106"
+        width="142"
+        height="212"
+        rx="8"
+        fill="none"
+        stroke={GOLD}
+        strokeWidth="3"
+        strokeDasharray="10 6"
+      />
+      <text x="0" y="30" textAnchor="middle" fontSize="96" style={tag} fill={GOLD_LIGHT} stroke="var(--fg)" strokeWidth="2">
+        50
+      </text>
+      <rect x="-60" y="56" width="120" height="28" rx="4" fill={INK} />
+      <text x="0" y="76" textAnchor="middle" fontSize="15" fontWeight="900" letterSpacing="2" fill="#ffffff">
+        {label}
+      </text>
+    </g>
+  );
+}
+
 function BuildDeck() {
   return (
     <>
@@ -534,39 +576,7 @@ function BuildDeck() {
       </g>
       {/* starter deck: a thick stack of card backs */}
       <g transform="translate(250 235) rotate(-6)">
-        {[24, 18, 12, 6].map((d) => (
-          <rect
-            key={d}
-            x={-85 + d}
-            y={-120 + d}
-            width="170"
-            height="240"
-            rx="14"
-            fill="var(--surface)"
-            stroke="var(--fg)"
-            strokeWidth="4"
-          />
-        ))}
-        <rect x="-85" y="-120" width="170" height="240" rx="14" fill="var(--surface)" stroke="var(--fg)" strokeWidth="5" />
-        <rect x="-71" y="-106" width="142" height="212" rx="8" fill="var(--slate)" opacity="0.85" />
-        <rect
-          x="-71"
-          y="-106"
-          width="142"
-          height="212"
-          rx="8"
-          fill="none"
-          stroke={GOLD}
-          strokeWidth="3"
-          strokeDasharray="10 6"
-        />
-        <text x="0" y="30" textAnchor="middle" fontSize="96" style={tag} fill={GOLD_LIGHT} stroke="var(--fg)" strokeWidth="2">
-          50
-        </text>
-        <rect x="-60" y="56" width="120" height="28" rx="4" fill={INK} />
-        <text x="0" y="76" textAnchor="middle" fontSize="15" fontWeight="900" letterSpacing="2" fill="#ffffff">
-          STARTER DECK
-        </text>
+        <Deck />
       </g>
       {/* plus */}
       <g transform="translate(412 228)">
@@ -736,6 +746,269 @@ function GoingOnline() {
   );
 }
 
+/* ---------- Products ---------- */
+
+/** "PRE-ORDER" stamp for boosters that haven't shipped yet. */
+function PreorderStamp() {
+  return (
+    <g transform="translate(640 96) rotate(14)">
+      <circle r="58" fill={GOLD} stroke="var(--fg)" strokeWidth="5" />
+      <circle r="47" fill="none" stroke={INK} strokeWidth="2" strokeDasharray="6 5" />
+      <text y="-4" textAnchor="middle" fontSize="24" style={tag} fill={INK}>
+        PRE-
+      </text>
+      <text y="24" textAnchor="middle" fontSize="24" style={tag} fill={INK}>
+        ORDER
+      </text>
+    </g>
+  );
+}
+
+/** Sleeve: a colored card-sized pouch with an open top edge. */
+function Sleeve({ color, rot, dx }: { color: string; rot: number; dx: number }) {
+  return (
+    <g transform={`translate(${400 + dx} 430) rotate(${rot}) translate(0 -200)`}>
+      <rect x="-78" y="-112" width="156" height="224" rx="12" fill={color} stroke="var(--fg)" strokeWidth="5" />
+      <rect x="-66" y="-100" width="132" height="200" rx="8" fill="#ffffff" opacity="0.12" />
+      <path d="M-78 -86 Q0 -70 78 -86" fill="none" stroke="var(--fg)" strokeWidth="3" opacity="0.5" />
+      <path d="M-50 -60 L-20 -90" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" opacity="0.35" />
+    </g>
+  );
+}
+
+/** Retail box in a simple 3/4 view (front, top, right side), centered on the front face. */
+function Box({
+  w,
+  h,
+  d = 46,
+  color,
+  children,
+}: {
+  w: number;
+  h: number;
+  d?: number;
+  color: string;
+  children?: React.ReactNode;
+}) {
+  const x = -w / 2;
+  const y = -h / 2;
+  const lift = d * 0.6;
+  const top = `M${x} ${y} L${x + d} ${y - lift} L${x + w + d} ${y - lift} L${x + w} ${y}Z`;
+  const side = `M${x + w} ${y} L${x + w + d} ${y - lift} L${x + w + d} ${y + h - lift} L${x + w} ${y + h}Z`;
+  return (
+    <g>
+      <path d={top} fill={color} stroke="var(--fg)" strokeWidth="5" strokeLinejoin="round" />
+      <path d={top} fill="#ffffff" opacity="0.25" />
+      <path d={side} fill={color} stroke="var(--fg)" strokeWidth="5" strokeLinejoin="round" />
+      <path d={side} fill="#000000" opacity="0.25" />
+      <rect x={x} y={y} width={w} height={h} fill={color} stroke="var(--fg)" strokeWidth="5" strokeLinejoin="round" />
+      {children}
+    </g>
+  );
+}
+
+function Stripes() {
+  return (
+    <g opacity="0.15" stroke="var(--fg)" strokeWidth="3">
+      {Array.from({ length: 14 }, (_, i) => (
+        <line key={i} x1={-100 + i * 70} y1="450" x2={100 + i * 70} y2="0" />
+      ))}
+    </g>
+  );
+}
+
+/** Small face-up card for the Challenge Box's "versus" panel. */
+function MiniCard({ x, rot, color, children }: { x: number; rot: number; color: string; children: React.ReactNode }) {
+  return (
+    <g transform={`translate(${x} 20) rotate(${rot})`}>
+      <rect x="-30" y="-42" width="60" height="84" rx="7" fill="#ffffff" stroke={INK} strokeWidth="3" />
+      <rect x="-24" y="-36" width="48" height="44" rx="4" fill={color} />
+      <g transform="translate(0 -14)">{children}</g>
+      <rect x="-24" y="14" width="48" height="9" rx="2" fill={INK} />
+      <rect x="-24" y="28" width="36" height="5" rx="2" fill={INK} opacity="0.35" />
+    </g>
+  );
+}
+
+/** 12-point burst, e.g. behind "VS". */
+function Burst({ r, inner, fill }: { r: number; inner: number; fill: string }) {
+  const pts = Array.from({ length: 24 }, (_, i) => {
+    const a = (i * Math.PI) / 12 - Math.PI / 2;
+    const rr = i % 2 ? inner : r;
+    return `${(rr * Math.cos(a)).toFixed(1)} ${(rr * Math.sin(a)).toFixed(1)}`;
+  });
+  return <path d={`M${pts.join(" L")}Z`} fill={fill} stroke={INK} strokeWidth="3" strokeLinejoin="round" />;
+}
+
+function ChallengeBoxArt() {
+  return (
+    <>
+      <Backdrop id="cb" />
+      <Stripes />
+
+      {/* the box: dark retail box with a split "versus" front */}
+      <g transform="translate(300 252)">
+        <Box w={340} h={240} color={INK}>
+          <text x="0" y="-92" textAnchor="middle" fontSize="18" style={tag} fill="#ffffff">
+            PLAYAS&amp;HATERS
+          </text>
+          <text x="0" y="-48" textAnchor="middle" fontSize="46" style={tag} fill="url(#cb-gold)" stroke="#000000" strokeWidth="1">
+            CHALLENGE
+          </text>
+
+          {/* versus panel: blue side vs red side, split on a diagonal */}
+          <path d="M-150 -32 L14 -32 L-14 76 L-150 76Z" fill="#3d6fd1" />
+          <path d="M14 -32 L150 -32 L150 76 L-14 76Z" fill="#d9443a" />
+          <rect x="-150" y="-32" width="300" height="108" fill="none" stroke={GOLD} strokeWidth="3" />
+          <MiniCard x={-82} rot={-10} color={GOLD}>
+            <g transform="scale(0.36)">
+              <ChainIcon />
+            </g>
+          </MiniCard>
+          <MiniCard x={82} rot={10} color={GOLD_LIGHT}>
+            <g transform="scale(0.38)">
+              <CarIcon />
+            </g>
+          </MiniCard>
+          <g transform="translate(0 22)">
+            <Burst r={36} inner={24} fill={GOLD} />
+            <text y="10" textAnchor="middle" fontSize="28" style={tag} fill={INK}>
+              VS
+            </text>
+          </g>
+
+          <rect x="-150" y="86" width="300" height="24" rx="3" fill={GOLD} />
+          <text x="0" y="103" textAnchor="middle" fontSize="13" fontWeight="900" letterSpacing="1.5" fill={INK}>
+            2 DECKS + 2 SLEEVE SETS
+          </text>
+        </Box>
+      </g>
+
+      {/* what's inside: two sleeved starter decks, one blue, one red */}
+      <g transform="translate(580 278) rotate(-7) scale(0.55)">
+        <Deck color="#3d6fd1" />
+      </g>
+      <g transform="translate(640 288) rotate(8) scale(0.55)">
+        <Deck color="#d9443a" />
+      </g>
+
+      <Sparkle x={560} y={110} s={1.4} />
+      <Sparkle x={150} y={110} s={1.1} color="var(--accent)" />
+      <Sparkle x={660} y={170} s={0.9} color="var(--slate)" />
+    </>
+  );
+}
+
+function DisplayBoxArt() {
+  const packs = Array.from({ length: 6 }, (_, i) => -150 + i * 60);
+  return (
+    <>
+      <Backdrop id="db" />
+      <g opacity="0.12" fill="var(--fg)">
+        {Array.from({ length: 60 }, (_, i) => (
+          <circle key={i} cx={(i % 12) * 70 + 15} cy={Math.floor(i / 12) * 95 + 30} r="5" />
+        ))}
+      </g>
+      <g transform="translate(385 285)">
+        {/* pack tops sticking up out of the open tray */}
+        {packs.map((x, i) => (
+          <g key={x} transform={`translate(${x} -95)`}>
+            <path
+              d="M-26 0 L-26 -54 L-20 -62 L-14 -54 L-8 -62 L-2 -54 L4 -62 L10 -54 L16 -62 L22 -54 L26 -62 L26 0Z"
+              fill={i % 2 ? "var(--slate)" : "var(--accent)"}
+              stroke="var(--fg)"
+              strokeWidth="4"
+              strokeLinejoin="round"
+            />
+            <path d="M-22 -36 L22 -36" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="3" />
+          </g>
+        ))}
+        <Box w={380} h={190} color={GOLD}>
+          <rect x="-160" y="-50" width="320" height="58" rx="6" fill={INK} />
+          <text x="0" y="-8" textAnchor="middle" fontSize="38" style={tag} fill={GOLD_LIGHT}>
+            DISPLAY BOX
+          </text>
+          <text x="0" y="56" textAnchor="middle" fontSize="22" fontWeight="900" letterSpacing="4" fill={INK}>
+            24 PACKS
+          </text>
+        </Box>
+      </g>
+      <Sparkle x={120} y={100} s={1.4} color="var(--accent)" />
+      <Sparkle x={700} y={110} s={1.2} />
+    </>
+  );
+}
+
+function StarterDeckArt() {
+  return (
+    <>
+      <Backdrop id="sd" />
+      <g transform="translate(400 250)" opacity="0.14">
+        {Array.from({ length: 24 }, (_, i) => (
+          <path key={i} d="M0 0 L-18 -420 L18 -420Z" fill="var(--fg)" transform={`rotate(${i * 15})`} />
+        ))}
+      </g>
+      <g transform="translate(400 230) rotate(-5)">
+        <Deck />
+      </g>
+      <Sparkle x={210} y={110} s={1.5} />
+      <Sparkle x={610} y={330} s={1.3} color="var(--accent)" />
+      <Sparkle x={600} y={100} s={1} />
+    </>
+  );
+}
+
+function SleevesArt() {
+  return (
+    <>
+      <Backdrop id="sl" />
+      <g opacity="0.12" stroke="var(--fg)" strokeWidth="3" fill="none">
+        {[90, 150, 210, 270].map((r) => (
+          <circle key={r} cx="400" cy="240" r={r} />
+        ))}
+      </g>
+      <Sleeve color="#3d6fd1" rot={-28} dx={-120} />
+      <Sleeve color="#6aa86a" rot={-14} dx={-60} />
+      <Sleeve color="#d9443a" rot={28} dx={120} />
+      <Sleeve color="#8a5bd1" rot={14} dx={60} />
+      <Sleeve color={GOLD} rot={0} dx={0} />
+      <g transform="translate(615 110) rotate(12)">
+        <circle r="44" fill={INK} stroke="var(--fg)" strokeWidth="4" />
+        <text y="9" textAnchor="middle" fontSize="26" style={tag} fill={GOLD_LIGHT}>
+          60 CT
+        </text>
+      </g>
+      <Sparkle x={140} y={90} s={1.3} />
+    </>
+  );
+}
+
+function ManosphereArt() {
+  return (
+    <>
+      <Backdrop id="mb" />
+      <Stripes />
+      <Pack id="mb-pack" x={400} rot={-6} series="MANOSPHERE" color="var(--accent)" art={<PillArt />} />
+      <PreorderStamp />
+      <Sparkle x={170} y={110} s={1.5} />
+      <Sparkle x={200} y={360} s={1.1} color="var(--slate)" />
+    </>
+  );
+}
+
+function StimulusArt() {
+  return (
+    <>
+      <Backdrop id="sb" />
+      <Stripes />
+      <Pack id="sb-pack" x={400} rot={6} series="STIMULUS" color="var(--slate)" art={<CashArt />} />
+      <PreorderStamp />
+      <Sparkle x={170} y={110} s={1.5} />
+      <Sparkle x={200} y={360} s={1.1} color="var(--accent)" />
+    </>
+  );
+}
+
 const art: Record<string, () => React.JSX.Element> = {
   // Announcements
   TenKTournament: Tournament,
@@ -749,6 +1022,13 @@ const art: Record<string, () => React.JSX.Element> = {
   // News
   Kickstarter: Crowdfund,
   OnlineVersion: GoingOnline,
+  // Products
+  ChallengeBox: ChallengeBoxArt,
+  DisplayBox: DisplayBoxArt,
+  StarterDeck: StarterDeckArt,
+  Sleeves: SleevesArt,
+  ManosphereBooster: ManosphereArt,
+  StimulusBooster: StimulusArt,
 };
 
 export default function BannerArt({ anchor, className }: { anchor: string; className?: string }) {

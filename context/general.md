@@ -22,3 +22,6 @@
 
 # Footer
 - The footer needs the icons of the social media platforms. Also, include what you suggest be present.
+
+
+# Products Page

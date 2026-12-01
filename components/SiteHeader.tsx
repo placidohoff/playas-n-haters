@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import { useCart } from "@/lib/cart";
 import { cartHref, navItems } from "@/lib/site";
 
-function CartLink({ count = 0 }: { count?: number }) {
+function CartLink() {
+  const { count } = useCart();
   return (
     <Link
       href={cartHref}
@@ -20,7 +22,7 @@ function CartLink({ count = 0 }: { count?: number }) {
         <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
       </svg>
       <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] text-on-accent font-bold leading-none">
-        {count}
+        {count > 99 ? "99+" : count}
       </span>
     </Link>
   );
